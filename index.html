@@ -66,50 +66,15 @@
     </section>
 
     <section id="news" class="block">
-      <div class="news-head">
-        <h2 class="label">News</h2>
-        <div class="news-controls">
-          <span class="news-hint">Drag to explore</span>
-          <button class="news-btn" type="button" data-dir="-1" aria-label="Previous news">&larr;</button>
-          <button class="news-btn" type="button" data-dir="1" aria-label="Next news">&rarr;</button>
-        </div>
-      </div>
-      <ul class="news-strip at-start" tabindex="0" aria-label="News, scroll sideways">
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">Nov</span><span class="news-year">2026</span></div>
-          <span class="news-tag">Paper · AAAI</span>
-          <p><a href="https://arxiv.org/abs/2608.17423">Prism-GRPO</a> was accepted to AAAI 2027.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">Sep</span><span class="news-year">2026</span></div>
-          <span class="news-tag">Paper · NeurIPS</span>
-          <p><a href="https://arxiv.org/abs/2604.27239">Analytical Correction for Subsampling Bias in Drifting Models</a> was accepted to NeurIPS 2026.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">Jun</span><span class="news-year">2026</span></div>
-          <span class="news-tag">Paper · ECCV</span>
-          <p><a href="https://arxiv.org/abs/2606.29686">PoseShield</a> was accepted to ECCV 2026.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">Jun</span><span class="news-year">2026</span></div>
-          <span class="news-tag">Paper · CoLLAs</span>
-          <p><a href="https://arxiv.org/abs/2506.16590">Energy-Based Transfer for Reinforcement Learning</a> was accepted to CoLLAs 2026.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">May</span><span class="news-year">2026</span></div>
-          <span class="news-tag">Internship</span>
-          <p>Joined Amazon Web Services in Santa Clara, CA as an Applied Scientist Intern.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">Jan</span><span class="news-year">2025</span></div>
-          <span class="news-tag">Paper · WACV Workshop</span>
-          <p><a href="https://arxiv.org/abs/2501.14198">Sparse Mixture-of-Experts for Non-Uniform Noise Reduction in MRI Images</a>, my undergraduate course project for the graduate course CSC2231 Visual and Mobile Computing Systems (Winter 2024), was accepted to the WACV 2025 Workshop on Image Quality.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-when"><span class="news-month">Aug</span><span class="news-year">2024</span></div>
-          <span class="news-tag">Milestone</span>
-          <p>Started my PhD at Purdue University.</p>
-        </li>
+      <h2 class="label">News</h2>
+      <ul class="news">
+        <li><span class="date">Nov 2026</span><span><a href="https://arxiv.org/abs/2608.17423">Prism-GRPO</a> was accepted to AAAI 2027.</span></li>
+        <li><span class="date">Sep 2026</span><span><a href="https://arxiv.org/abs/2604.27239">Analytical Correction for Subsampling Bias in Drifting Models</a> was accepted to NeurIPS 2026.</span></li>
+        <li><span class="date">Jun 2026</span><span><a href="https://arxiv.org/abs/2606.29686">PoseShield</a> was accepted to ECCV 2026.</span></li>
+        <li><span class="date">Jun 2026</span><span><a href="https://arxiv.org/abs/2506.16590">Energy-Based Transfer for Reinforcement Learning</a> was accepted to CoLLAs 2026.</span></li>
+        <li><span class="date">May 2026</span><span>Joined Amazon Web Services in Santa Clara, CA as an Applied Scientist Intern.</span></li>
+        <li><span class="date">Jan 2025</span><span><a href="https://arxiv.org/abs/2501.14198">Sparse Mixture-of-Experts for Non-Uniform Noise Reduction in MRI Images</a>, my undergraduate course project for the graduate course CSC2231 Visual and Mobile Computing Systems (Winter 2024), was accepted to the WACV 2025 Workshop on Image Quality.</span></li>
+        <li><span class="date">Aug 2024</span><span>Started my PhD at Purdue University.</span></li>
       </ul>
     </section>
 
@@ -230,57 +195,51 @@
       </ul>
     </section>
     <section id="footprints" class="block">
-      <h2 class="label">Footprints</h2>
-      <ul class="footprints">
-        <li>
-          <span class="date">May – Aug 2027</span>
-          <div>
-            <p class="entry-title">Bay Area, California, USA <span class="upcoming">Upcoming</span></p>
-          </div>
+      <div class="section-head">
+        <h2 class="label">Footprints</h2>
+        <div class="fp-controls">
+          <span class="fp-hint">Drag to explore</span>
+          <button class="fp-btn" type="button" data-dir="-1" aria-label="Earlier">&larr;</button>
+          <button class="fp-btn" type="button" data-dir="1" aria-label="Later">&rarr;</button>
+        </div>
+      </div>
+      <ol class="fp-strip at-start" tabindex="0" aria-label="Places I have been, oldest to newest">
+        <li class="fp-stop">
+          <span class="fp-date">2025</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">Tucson, Arizona, USA</p>
         </li>
-        <li>
-          <span class="date">2027</span>
-          <div>
-            <p class="entry-title">Montréal, Canada <span class="upcoming">Upcoming</span></p>
-            <p class="entry-note">AAAI 2027</p>
-          </div>
+        <li class="fp-stop">
+          <span class="fp-date">2025</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">Los Angeles, California, USA</p>
         </li>
-        <li>
-          <span class="date">2026</span>
-          <div>
-            <p class="entry-title">Atlanta, Georgia, USA</p>
-            <p class="entry-note">NeurIPS 2026</p>
-          </div>
+        <li class="fp-stop">
+          <span class="fp-date">2025</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">San Diego, California, USA</p>
         </li>
-        <li>
-          <span class="date">May – Aug 2026</span>
-          <div>
-            <p class="entry-title">Bay Area, California, USA</p>
-            <p class="entry-note">Applied Scientist Intern at Amazon Web Services</p>
-          </div>
+        <li class="fp-stop">
+          <span class="fp-date">May – Aug 2026</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">Bay Area, California, USA</p>
         </li>
-        <li>
-          <span class="date">2025</span>
-          <div>
-            <p class="entry-title">San Diego, California, USA</p>
-            <p class="entry-note">NeurIPS 2025</p>
-          </div>
+        <li class="fp-stop">
+          <span class="fp-date">2026</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">Atlanta, Georgia, USA</p>
         </li>
-        <li>
-          <span class="date">2025</span>
-          <div>
-            <p class="entry-title">Los Angeles, California, USA</p>
-            <p class="entry-note">RSS 2025, Pathways Fellowship</p>
-          </div>
+        <li class="fp-stop upcoming">
+          <span class="fp-date">2027</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">Montréal, Canada</p>
         </li>
-        <li>
-          <span class="date">2025</span>
-          <div>
-            <p class="entry-title">Tucson, Arizona, USA</p>
-            <p class="entry-note">WACV 2025, Workshop on Image Quality (oral)</p>
-          </div>
+        <li class="fp-stop upcoming">
+          <span class="fp-date">May – Aug 2027</span>
+          <span class="fp-dot" aria-hidden="true"></span>
+          <p class="fp-place">Bay Area, California, USA</p>
         </li>
-      </ul>
+      </ol>
     </section>
   </main>
 
@@ -290,13 +249,13 @@
     <span>Updated December 2026</span>
   </footer>
   <script>
-    // News strip: drag with the mouse, swipe on touch, or use the arrow buttons.
+    // Footprints timeline: drag with the mouse, swipe on touch, or use the arrow buttons.
     (function () {
-      var strip = document.querySelector('.news-strip');
+      var strip = document.querySelector('.fp-strip');
       if (!strip) return;
-      var btns = document.querySelectorAll('.news-btn');
+      var btns = document.querySelectorAll('.fp-btn');
       var down = false, moved = false, startX = 0, startLeft = 0;
-      function step() { var c = strip.querySelector('.news-card'); return c ? c.offsetWidth + 18 : 300; }
+      function step() { var c = strip.querySelector('.fp-stop'); return c ? c.offsetWidth : 220; }
       function update() {
         var atStart = strip.scrollLeft <= 2;
         var atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
