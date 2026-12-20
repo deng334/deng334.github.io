@@ -27,6 +27,16 @@ Edit the resume on Overleaf (or in `resume/` and push it), then run:
 and commit the new `assets/files/cv.pdf`. GitHub Pages can't see inside `resume/`,
 which is why the built PDF is copied into `assets/files/`.
 
+## Write a blog post
+
+1. Copy `_drafts/example-post.md` into `_posts/` and rename it with the date first,
+   for example `_posts/2027-01-15-what-i-learned-in-my-first-year.md`.
+2. Change the `title` and `description` at the top, then write the post in Markdown.
+3. Commit and push. GitHub builds the post in about a minute and lists it on
+   https://deng334.github.io/blog/, newest first.
+
+Posts in `_drafts/` are never published, so you can keep unfinished ones there.
+
 ## Preview locally
 
 Open `index.html` in a browser, or run:

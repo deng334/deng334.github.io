@@ -1,0 +1,11 @@
+---
+layout: blog
+---
+<article class="post">
+  <p class="label post-date">{{ page.date | date: '%B %-d, %Y' }}</p>
+  <h1 class="post-title">{{ page.title }}</h1>
+  <div class="post-body">
+{{ content }}
+  </div>
+  <p class="post-back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
+</article>

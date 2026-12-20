@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}Zeyun Deng</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: 'Notes by Zeyun Deng on research and academic life.' | strip_html | strip_newlines | truncate: 160 }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="nav nav-left" aria-label="Sections">
+      <a href="{{ '/#about' | relative_url }}">About</a>
+      <a href="{{ '/#news' | relative_url }}">News</a>
+      <a href="{{ '/#publications' | relative_url }}">Publications</a>
+    </nav>
+    <a class="wordmark" href="{{ '/' | relative_url }}">Zeyun Deng</a>
+    <nav class="nav nav-right" aria-label="More">
+      <a href="{{ '/#experience' | relative_url }}">Experience</a>
+      <a href="{{ '/#education' | relative_url }}">Education</a>
+      <a href="{{ '/blog/' | relative_url }}" aria-current="page">Blog</a>
+      <a href="{{ '/assets/files/cv.pdf' | relative_url }}">CV</a>
+    </nav>
+  </header>
+
+  <main class="blog-main">
+{{ content }}
+  </main>
+
+  <footer class="footer">
+    <span>© {{ site.time | date: '%Y' }} Zeyun Deng</span>
+    <span>Purdue University, West Lafayette, Indiana</span>
+    <span><a href="{{ '/blog/' | relative_url }}">All posts</a></span>
+  </footer>
+</body>
+</html>

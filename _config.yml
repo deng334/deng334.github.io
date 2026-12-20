@@ -1,0 +1,12 @@
+# GitHub Pages builds the blog with Jekyll using these settings.
+# The home page (index.html) has no front matter, so it is published as it is.
+title: Zeyun Deng
+url: https://deng334.github.io
+permalink: /blog/:year/:month/:title/
+markdown: kramdown
+timezone: America/Indiana/Indianapolis
+exclude:
+  - README.md
+  - update-cv.sh
+  - resume
+  - .cv-build
