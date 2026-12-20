@@ -268,13 +268,14 @@ main {
 .fp-strip.dragging { cursor: grabbing; user-select: none; }
 
 /* The track is a real time axis: --pm is the width of one month,
-   and each item sits at --m months after January 2025. */
+   and each item sits at --m months after January 2025.
+   Years sit above the line; every stop hangs a card of the same size below it. */
 .fp-track {
-  --pm: 64px;
-  --axis: 104px;
+  --pm: 76px;
+  --axis: 34px;
   position: relative;
-  width: calc(var(--total) * var(--pm) + 200px);
-  height: 222px;
+  width: calc(var(--total) * var(--pm) + 180px);
+  height: 196px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -296,97 +297,108 @@ main {
   border-top: 1px dashed var(--rose);
 }
 
-/* year marks along the bottom */
-.fp-year { height: 100%; }
+/* years: a short tick with the year to its right, above the line */
 .fp-year::before {
   content: "";
   position: absolute;
-  top: calc(var(--axis) + 6px);
-  bottom: 22px;
-  border-left: 1px dotted var(--rule);
+  top: calc(var(--axis) - 10px);
+  height: 10px;
+  border-left: 1px solid var(--gray);
 }
 .fp-year span {
   position: absolute;
-  bottom: 0;
+  top: calc(var(--axis) - 24px);
+  left: 6px;
   font-family: var(--caps); font-size: 12px; letter-spacing: .14em;
   color: var(--gray);
 }
 
-/* today */
+/* today: a dark tick with the word to its left */
 .fp-today { left: calc(var(--today) * var(--pm)) !important; }
 .fp-today::before {
   content: "";
   position: absolute;
-  top: calc(var(--axis) - 9px);
+  top: calc(var(--axis) - 8px);
   left: -1px;
-  height: 18px;
+  height: 16px;
   border-left: 2px solid var(--ink);
 }
 .fp-today span {
   position: absolute;
-  top: calc(var(--axis) + 12px);
-  left: 6px;
+  top: calc(var(--axis) - 24px);
+  right: 6px;
   font-family: var(--caps); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
   color: var(--ink);
 }
 
-/* each place: a dot (or a bar for a stay) on the line, a stem, and a label */
-.fp-stop { height: 100%; }
+/* each stop: a dot (or a bar for a stay) on the line, a short stem, then a card */
 .fp-mark {
   position: absolute;
-  top: calc(var(--axis) - 6px);
-  left: -6px;
-  width: 12px;
-  height: 12px;
+  top: calc(var(--axis) - 5px);
+  left: -5px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--rose);
   box-shadow: 0 0 0 4px var(--paper);
-  transition: transform .2s;
 }
 .fp-stop.span .fp-mark {
-  top: calc(var(--axis) - 4px);
+  top: calc(var(--axis) - 3px);
   left: 0;
   width: calc(var(--len) * var(--pm));
-  height: 8px;
-  border-radius: 4px;
+  height: 6px;
+  border-radius: 3px;
 }
 .fp-stop.future .fp-mark { background: var(--paper); border: 1px solid var(--rose); }
-.fp-stop:not(.span):hover .fp-mark { transform: scale(1.35); }
 .fp-stop::before {
   content: "";
   position: absolute;
+  top: calc(var(--axis) + 6px);
   left: 0;
-  height: 22px;
+  height: 14px;
   border-left: 1px solid var(--rose);
 }
-.fp-stop.up::before { top: calc(var(--axis) - 28px); }
-.fp-stop.down::before { top: calc(var(--axis) + 8px); }
 .fp-label {
   position: absolute;
-  left: 0;
-  white-space: nowrap;
-  padding-left: 10px;
+  top: calc(var(--axis) + 20px);
+  left: -12px;
+  width: 152px;
 }
-.fp-stop.up .fp-label { bottom: calc(100% - var(--axis) + 22px); }
-.fp-stop.down .fp-label { top: calc(var(--axis) + 22px); }
-.fp-date {
-  display: block;
-  font-family: var(--caps); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--rose);
+.fp-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  transition: border-color .2s, transform .2s;
 }
+.fp-stop:hover .fp-box { border-color: var(--rose); transform: translateY(-2px); }
+.fp-stop.future .fp-box { border-style: dashed; border-color: #d9c4bd; }
 .fp-logo {
   display: block;
-  height: 42px;
+  max-width: 100%;
+  max-height: 100%;
   width: auto;
-  max-width: 160px;
-  margin-bottom: 6px;
+  height: auto;
   object-fit: contain;
-  object-position: left center;
-  mix-blend-mode: multiply;
 }
 .fp-stop.future .fp-logo { opacity: .75; }
-.fp-place { display: block; font-weight: 700; font-size: 16px; line-height: 1.3; }
-.fp-stop.future .fp-date { color: var(--mauve); }
+.fp-when {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--caps); font-size: 12px; letter-spacing: .14em;
+  color: var(--rose);
+}
+.fp-stop.future .fp-when { color: var(--mauve); }
+.fp-place {
+  display: block;
+  margin-top: 2px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+}
 
 /* Blog */
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rose); }
@@ -482,7 +494,7 @@ main {
   .post-list li { grid-template-columns: 1fr; gap: 4px; }
   .fp-hint { display: none; }
   .fp-strip { margin: 0 -24px; padding: 0 24px; }
-  .fp-track { --pm: 54px; }
+  .fp-track { --pm: 70px; }
   .post-title { font-size: 34px; }
   .blog-main { padding-top: 36px; }
 }
