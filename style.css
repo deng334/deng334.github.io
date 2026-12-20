@@ -6,7 +6,7 @@
   --rule: #eadfd8;
   --blush: #f3e3de;
   --rose: #b25f55;   /* dusty rose: dates, labels, link underlines */
-  --sage: #6f7f66;   /* sage green: venues */
+  --mauve: #86707d;  /* dusty mauve: venues */
 
   /* Body text is Cambria (titles in bold). Caladea (same proportions) is loaded
      from Google Fonts for computers that don't have Cambria. */
@@ -209,7 +209,7 @@ main {
 .paper h3 a { text-decoration: none; }
 .paper h3 a:hover { color: var(--rose); }
 .authors, .venue { margin: 0; font-size: 17px; color: var(--gray); }
-.venue { margin-bottom: 0; font-style: italic; color: var(--sage); }
+.venue { margin-bottom: 0; font-style: italic; color: var(--mauve); }
 .me { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--rose); text-underline-offset: 3px; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; }
 
