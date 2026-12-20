@@ -142,7 +142,7 @@ main {
   padding: 40px 0 44px;
   border-top: 1px solid var(--rule);
 }
-.block > h2 {
+.block > h2, .news-head > h2 {
   margin: 0 0 22px;
   font-family: var(--text);
   font-weight: 400;
@@ -152,7 +152,7 @@ main {
   text-transform: none;
   color: var(--ink);
 }
-.block > h2::after {
+.block > h2::after, .news-head > h2::after {
   content: "";
   display: block;
   width: 32px;
@@ -233,6 +233,119 @@ main {
 }
 
 
+/* News: a strip of cards you can drag or swipe sideways */
+.news-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.news-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+.news-hint { margin-right: 6px; font-family: var(--caps); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); }
+.news-btn {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  font: 18px/1 var(--text);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, opacity .2s;
+}
+.news-btn:hover:not(:disabled) { color: var(--rose); border-color: var(--rose); }
+.news-btn:disabled { opacity: .3; cursor: default; }
+.news-strip {
+  display: flex;
+  gap: 18px;
+  margin: 0 -40px;
+  padding: 4px 40px 18px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 40px;
+  scrollbar-width: none;
+  cursor: grab;
+  align-items: flex-start;
+  --fade-l: 40px;
+  --fade-r: 64px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+.news-strip.at-start { --fade-l: 0px; }
+.news-strip.at-end { --fade-r: 0px; }
+.news-strip::-webkit-scrollbar { display: none; }
+.news-strip.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.news-strip.dragging a { pointer-events: none; }
+.news-card {
+  flex: 0 0 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 22px 24px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid var(--rule);
+  transition: border-color .25s, transform .25s;
+}
+.news-card:hover { border-color: var(--rose); transform: translateY(-2px); }
+.news-card:first-child { background: var(--blush); border-color: var(--blush); }
+.news-when { display: flex; align-items: baseline; gap: 10px; }
+.news-month { font-size: 34px; line-height: 1; color: var(--rose); }
+.news-year { font-family: var(--caps); font-size: 13px; letter-spacing: .14em; color: var(--gray); }
+.news-tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-family: var(--caps); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mauve);
+  border: 1px solid currentColor;
+}
+.news-card p { margin: 0; font-size: 17px; line-height: 1.55; }
+
+/* Footprints: a dotted timeline of places */
+.footprints {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+.footprints::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  border-left: 1px dashed var(--rose);
+}
+.footprints li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 162px 1fr;
+  gap: 24px;
+  padding: 10px 0;
+}
+.footprints li::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.footprints .date { padding-top: 3px; color: var(--rose); }
+.footprints .entry-note { margin-top: 0; }
+.upcoming {
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-family: var(--caps);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  color: var(--rose);
+  border: 1px solid var(--rose);
+}
+.footprints li:has(.upcoming)::before { background: var(--paper); border: 1px solid var(--rose); width: 9px; height: 9px; }
+
 /* Blog */
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rose); }
 .blog-main { max-width: 760px; padding-top: 56px; padding-bottom: 72px; }
@@ -296,7 +409,7 @@ main {
 }
 
 /* Tablets and phones */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .masthead {
     position: static;
     display: flex;
@@ -307,11 +420,14 @@ main {
   }
   .wordmark { order: -1; width: 100%; text-align: center; font-size: 20px; }
   .nav { gap: 18px; }
+}
+
+@media (max-width: 900px) {
   main { padding: 0 24px; }
   .intro { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 56px; }
   .portrait { width: 100%; max-width: 340px; }
   .block { padding: 32px 0 36px; }
-  .block > h2 { font-size: 26px; }
+  .block > h2, .news-head > h2 { font-size: 26px; }
   .footer { width: calc(100% - 48px); }
 }
 
@@ -322,6 +438,10 @@ main {
   .paper-image { max-width: 320px; }
   .footer { flex-direction: column; gap: 6px; }
   .post-list li { grid-template-columns: 1fr; gap: 4px; }
+  .footprints li { grid-template-columns: 1fr; gap: 2px; }
+  .news-card { flex-basis: 78vw; }
+  .news-strip { margin: 0 -24px; padding: 4px 24px 18px; scroll-padding: 0 24px; }
+  .news-hint { display: none; }
   .post-title { font-size: 34px; }
   .blog-main { padding-top: 36px; }
 }
