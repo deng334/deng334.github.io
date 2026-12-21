@@ -1,12 +1,12 @@
 /* Colors and fonts: change these to restyle the whole site */
 :root {
-  --paper: #fbf9f6;
-  --ink: #2b2522;
-  --gray: #716863;
-  --rule: #eadfd8;
-  --blush: #f3e3de;
-  --rose: #b25f55;   /* dusty rose: dates, labels, link underlines */
-  --mauve: #86707d;  /* dusty mauve: venues */
+  --paper: #ffffff;
+  --ink: #111111;
+  --gray: #6b6b6b;
+  --rule: #e8e8e8;
+  --blush: #f6f1ef;
+  --rose: #c8102e;   /* Parisian red: dates, labels, link underlines */
+  --mauve: #1d2b53;  /* navy: venues */
 
   /* Body text is Cambria (titles in bold). Caladea (same proportions) is loaded
      from Google Fonts for computers that don't have Cambria. */
@@ -462,7 +462,7 @@ main {
 .post-body blockquote p:last-child { margin-bottom: 0; }
 .post-body img { display: block; max-width: 100%; height: auto; margin: 28px auto; }
 .post-body code { font-size: .88em; padding: 1px 5px; background: var(--blush); }
-.post-body pre { overflow-x: auto; padding: 16px; background: #f3eeea; }
+.post-body pre { overflow-x: auto; padding: 16px; background: #f5f5f5; }
 .post-body pre code { padding: 0; background: none; }
 .post-body hr { margin: 40px 0; border: 0; border-top: 1px solid var(--rule); }
 .post-back { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); }
