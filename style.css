@@ -552,5 +552,8 @@ main {
 }
 
 /* Visitor map (MapMyVisitors) */
-.visitors-map { max-width: 420px; }
+.visitors-row { display: flex; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+.visitors-map { flex: 0 1 420px; max-width: 420px; }
+.visitors-flags { flex: 0 0 auto; text-decoration: none; }
+.visitors-flags img { display: block; max-width: 100%; height: auto; }
 .visitors-map img, .visitors-map canvas, .visitors-map iframe { max-width: 100%; height: auto; }
