@@ -275,7 +275,7 @@ main {
   --axis: 56px;
   position: relative;
   width: calc(var(--total) * var(--pm) + 180px);
-  height: 190px;
+  height: 216px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -301,16 +301,32 @@ main {
 .fp-year::before {
   content: "";
   position: absolute;
-  top: calc(var(--axis) - 10px);
-  height: 10px;
-  border-left: 1px solid var(--gray);
+  top: calc(var(--axis) - 12px);
+  height: 12px;
+  border-left: 1px solid var(--ink);
 }
 .fp-year span {
   position: absolute;
-  top: calc(var(--axis) - 24px);
+  top: calc(var(--axis) - 22px);
   left: 6px;
-  font-family: var(--caps); font-size: 12px; letter-spacing: .14em;
-  color: var(--gray);
+  font-family: var(--caps); font-size: 12px; font-weight: 700; letter-spacing: .1em;
+  color: var(--ink);
+}
+
+/* months: a small tick and a short name, lighter than the years */
+.fp-month::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--axis) - 5px);
+  height: 5px;
+  border-left: 1px solid var(--rule);
+}
+.fp-month span {
+  position: absolute;
+  top: calc(var(--axis) - 20px);
+  left: 5px;
+  font-family: var(--caps); font-size: 10px; letter-spacing: .08em;
+  color: #a19dab;
 }
 
 /* today: a dark flag above the line, pointing down at the spot */
@@ -403,6 +419,12 @@ main {
   color: var(--rose);
 }
 .fp-stop.future .fp-when { color: var(--mauve); }
+.fp-dates {
+  display: block;
+  margin-top: 1px;
+  font-size: 14px;
+  color: var(--gray);
+}
 .fp-place {
   display: block;
   margin-top: 2px;
