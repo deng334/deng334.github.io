@@ -1,0 +1,16 @@
+---
+layout: blog
+title: CV
+description: Curriculum vitae of Zeyun Deng, PhD student in Computer Science at Purdue University.
+---
+<section class="cv-head">
+  <h1 class="post-title">CV</h1>
+  <a class="cv-download" href="{{ '/assets/files/cv.pdf' | relative_url }}" download>Download PDF</a>
+</section>
+
+<div class="cv-pages">
+  {% assign pages = site.static_files | where_exp: "f", "f.path contains '/assets/files/cv-pages/'" | sort: "path" %}
+  {% for f in pages %}
+  <img src="{{ f.path | relative_url }}" alt="CV page {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+  {% endfor %}
+</div>

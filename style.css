@@ -509,3 +509,22 @@ main {
   .post-title { font-size: 34px; }
   .blog-main { padding-top: 36px; }
 }
+
+/* CV page: the resume shown as page images, with a download link */
+.cv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cv-download {
+  font-family: var(--caps); font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+}
+.cv-download:hover { background: var(--ink); color: var(--paper); }
+.cv-pages { margin-top: 28px; }
+.cv-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 24px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+}
