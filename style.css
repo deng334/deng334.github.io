@@ -560,4 +560,4 @@ main {
 .visitors-map img, .visitors-map canvas, .visitors-map iframe { max-width: 100%; height: auto; }
 
 /* Email, written out so spam bots can't easily collect it */
-.email { margin: -8px 0 0; color: var(--gray); }
+.email { color: var(--gray); }
