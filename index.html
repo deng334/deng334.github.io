@@ -78,7 +78,7 @@
       <div class="fp-strip at-start" tabindex="0" aria-label="Places I have been and will be, on a timeline from 2025 to 2027">
         <ol class="fp-track" style="--total:33; --today:23.65">
           <li class="fp-axis" aria-hidden="true"></li>
-          <li class="fp-today" aria-hidden="true"><span>Today</span></li>
+          <li class="fp-today" aria-hidden="true"><span>Today · Dec 2026</span></li>
         <li class="fp-year" style="--m:0" aria-hidden="true"><span>2025</span></li>
         <li class="fp-year" style="--m:12" aria-hidden="true"><span>2026</span></li>
         <li class="fp-year" style="--m:24" aria-hidden="true"><span>2027</span></li>
@@ -298,7 +298,25 @@
       });
       strip.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
-      update();
+      // place "Today" at the real current date (months since Jan 2025)
+      (function () {
+        var track = strip.querySelector('.fp-track'), label = strip.querySelector('.fp-today span');
+        var d = new Date(), days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        var m = (d.getFullYear() - 2025) * 12 + d.getMonth() + (d.getDate() - 1) / days;
+        var total = parseFloat(getComputedStyle(track).getPropertyValue('--total')) || 33;
+        track.style.setProperty('--today', Math.max(0, Math.min(total, m)).toFixed(2));
+        label.textContent = 'Today · ' + d.toLocaleString('en-US', { month: 'short' }) + ' ' + d.getFullYear();
+      })();
+      // start centered on today
+      function centerToday() {
+        var t = strip.querySelector('.fp-today');
+        if (!t) return;
+        var dx = t.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        strip.scrollLeft += dx - strip.clientWidth / 2;
+        update();
+      }
+      centerToday();
+      window.addEventListener('load', centerToday);
     })();
   </script>
 </body>
