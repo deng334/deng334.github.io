@@ -558,3 +558,6 @@ main {
 .visitors-flags { flex: 0 0 auto; text-decoration: none; }
 .visitors-flags img { display: block; max-width: 100%; height: auto; }
 .visitors-map img, .visitors-map canvas, .visitors-map iframe { max-width: 100%; height: auto; }
+
+/* Email, written out so spam bots can't easily collect it */
+.email { margin: -8px 0 0; color: var(--gray); }
