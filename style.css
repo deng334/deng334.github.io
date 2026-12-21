@@ -275,7 +275,7 @@ main {
   --axis: 34px;
   position: relative;
   width: calc(var(--total) * var(--pm) + 180px);
-  height: 196px;
+  height: 168px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -360,22 +360,18 @@ main {
 }
 .fp-label {
   position: absolute;
-  top: calc(var(--axis) + 20px);
-  left: -12px;
+  top: calc(var(--axis) + 24px);
+  left: 0;
   width: 152px;
 }
 .fp-box {
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 64px;
-  padding: 10px 12px;
-  background: #fff;
-  border: 1px solid var(--rule);
-  transition: border-color .2s, transform .2s;
+  justify-content: flex-start;
+  height: 52px;
+  transition: transform .2s;
 }
-.fp-stop:hover .fp-box { border-color: var(--rose); transform: translateY(-2px); }
-.fp-stop.future .fp-box { border-style: dashed; border-color: #d9c4bd; }
+.fp-stop:hover .fp-box { transform: translateY(-2px); }
 .fp-logo {
   display: block;
   max-width: 100%;
