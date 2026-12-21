@@ -186,6 +186,9 @@ main {
 .entries .date { padding-top: 3px; color: var(--rose); }
 .news li:last-child, .entries li:last-child { padding-bottom: 0; border-bottom: 0; }
 .entry-title { margin: 0; font-weight: 700; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0; }
+.entry-place { font-family: var(--caps); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); white-space: nowrap; }
+.entry-org { margin: 1px 0 0; font-style: italic; }
 .entry-note .gap { display: inline-block; width: 2.2em; }
 .entry-note { margin: 2px 0 0; font-size: 17px; color: var(--gray); }
 
