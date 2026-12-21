@@ -393,7 +393,7 @@ main {
   position: absolute;
   top: calc(var(--axis) + 24px);
   left: 0;
-  width: 152px;
+  width: 160px;
 }
 .fp-box {
   display: flex;
@@ -427,6 +427,7 @@ main {
 }
 .fp-place {
   display: block;
+  white-space: nowrap;
   margin-top: 2px;
   font-weight: 700;
   font-size: 15px;
